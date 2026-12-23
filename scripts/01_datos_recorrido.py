@@ -8,7 +8,7 @@ from rasterio.warp import calculate_default_transform, reproject, Resampling
 from shapely.geometry import shape, Point, LineString, box, mapping
 from shapely.ops import linemerge, substring, unary_union
 RAW = sys.argv[1]; CRS = 32719                       # UTM 19 sur
-BBOX = (-71.75, -33.90, -69.98, -33.00)               # lon/lat de la zona del mapa
+BBOX = (-72.30, -33.90, -69.98, -33.00)               # lon/lat de la zona del mapa (al oeste llega al mar, para el carrusel panorámico)
 WGS = 'EPSG:4326'
 
 # ---------- ríos de OpenStreetMap (Nominatim lookup)
@@ -126,17 +126,21 @@ kp = gpd.read_file(f'{RAW}/kontur.gpkg', bbox=tuple(gpd.GeoSeries([box(*BBOX)], 
 kp = kp[kp.population >= 200][['population', 'geometry']]
 kp.to_file('datos/poblacion.geojson', driver='GeoJSON')
 
-# relieve: a UTM 19S en la misma grilla del mapa (3240 x 1920 píxeles, unos 46 m), para que QGIS sombree sin remuestrear
+# relieve: a UTM 19S en la misma grilla de cada mapa, para que QGIS sombree sin remuestrear
+# - historias: 3240 x 1920 píxeles de unos 46 m
+# - carrusel panorámico: 3240 x 1350 píxeles de unos 61 m, tres placas que se unen al deslizar
 from rasterio.transform import from_bounds
-EXT_MAPA = (251000, 6251556, 401000, 6340444); W_MAPA, H_MAPA = 3240, 1920
-t = from_bounds(*EXT_MAPA, W_MAPA, H_MAPA)
-out = np.full((H_MAPA, W_MAPA), np.nan, 'float32')
-reproject(dem.astype('float32'), out, src_transform=tr, src_crs=src_crs, dst_transform=t, dst_crs=f'EPSG:{CRS}',
-          resampling=Resampling.bilinear, src_nodata=np.nan, dst_nodata=np.nan)
-out = np.nan_to_num(out, nan=0.0)                           # fuera del modelo es mar: altura 0
-with rasterio.open('datos/relieve_mapa.tif', 'w', driver='GTiff', height=H_MAPA, width=W_MAPA, count=1, dtype='float32', crs=f'EPSG:{CRS}',
-                   transform=t, compress='deflate', predictor=3) as o:
-    o.write(out, 1)
+GRILLAS = {'relieve_mapa.tif': ((251000, 6251556, 401000, 6340444), 3240, 1920),
+           'relieve_carrusel.tif': ((401000 - 3240 * 60.92, 6338615 - 1350 * 60.92, 401000, 6338615), 3240, 1350)}
+for nombre, (ext, W_, H_) in GRILLAS.items():
+    t = from_bounds(*ext, W_, H_)
+    out = np.full((H_, W_), np.nan, 'float32')
+    reproject(dem.astype('float32'), out, src_transform=tr, src_crs=src_crs, dst_transform=t, dst_crs=f'EPSG:{CRS}',
+              resampling=Resampling.bilinear, src_nodata=np.nan, dst_nodata=np.nan)
+    out = np.nan_to_num(out, nan=0.0)                       # fuera del modelo es mar: altura 0
+    with rasterio.open(f'datos/{nombre}', 'w', driver='GTiff', height=H_, width=W_, count=1, dtype='float32', crs=f'EPSG:{CRS}',
+                       transform=t, compress='deflate', predictor=3) as o:
+        o.write(out, 1)
 
 km_de = lambda n: float(g[g.nombre == n].km.iloc[0])
 res = {

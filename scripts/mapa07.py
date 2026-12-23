@@ -12,8 +12,12 @@ MAR = '#C9C1B0'
 def km(n): return float(pts[pts.nombre == n].km.iloc[0])
 def num(v, d=0): return f'{v:,.{d}f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
 class Mapa:
-    def __init__(s, x0, y0, ancho): s.x0, s.y0, s.w = x0, y0, ancho; s.h = E['h'] * ancho / E['w']
-    def P(s, x, y): return s.x0 + (x - E['xmin']) / (E['xmax'] - E['xmin']) * s.w, s.y0 + (E['ymax'] - y) / (E['ymax'] - E['ymin']) * s.h
+    """Mapa de QGIS ubicado en el diseño. d es la carpeta de capas: 'capas' para las historias, 'capas_carrusel' para el carrusel."""
+    def __init__(s, x0, y0, ancho, d='capas'):
+        s.d = d; s.E = json.load(open(f'{d}/extension.json'))['recorrido']
+        s.x0, s.y0, s.w = x0, y0, ancho; s.h = s.E['h'] * ancho / s.E['w']
+    def P(s, x, y):
+        E = s.E; return s.x0 + (x - E['xmin']) / (E['xmax'] - E['xmin']) * s.w, s.y0 + (E['ymax'] - y) / (E['ymax'] - E['ymin']) * s.h
     def G(s, lon, lat): return s.P(*utm.transform(lon, lat))
     def N(s, n): g = pts[pts.nombre == n].geometry.iloc[0]; return s.P(g.x, g.y)
     def capas(s, clip=None):
@@ -21,8 +25,8 @@ class Mapa:
         o = [f'<g inkscape:groupmode="layer" inkscape:label="Mapa (QGIS)"{c}>',
              f'<rect x="{s.x0:.1f}" y="{s.y0:.1f}" width="{s.w:.1f}" height="{s.h:.1f}" fill="{MAR}"/>']
         for nom in ('tierra', 'relieve', 'ciudad', 'comunas', 'humedales', 'rios', 'recorrido', 'mina'):
-            if os.path.exists(f'capas/{nom}.png'):
-                o.append(f'<image x="{s.x0:.1f}" y="{s.y0:.1f}" width="{s.w:.1f}" height="{s.h:.1f}" xlink:href="{b64("capas/" + nom + ".png")}"/>')
+            if os.path.exists(f'{s.d}/{nom}.png'):
+                o.append(f'<image x="{s.x0:.1f}" y="{s.y0:.1f}" width="{s.w:.1f}" height="{s.h:.1f}" xlink:href="{b64(s.d + "/" + nom + ".png")}"/>')
         return ''.join(o) + '</g>'
 def punto(x, y, r=7, fill=CARTA):
     return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{TINTA}" stroke-width="{max(2, r*0.35):.1f}"/>'

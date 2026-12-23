@@ -33,10 +33,13 @@ def firma(cx=W / 2, y=1624):
 # ===================================================== HISTORIA 1: LA MINA (tercio este)
 o = nueva(1, 701); m = Mapa(-2160, 0, 3240); o.append(m.capas('pag1'))
 r = ['<g inkscape:groupmode="layer" inkscape:label="Rótulos">']
-x, y = m.N('Mina Los Bronces'); r.append(punto(x, y + 40, 9, ROJO) + rot('MINA LOS BRONCES', x - 26, y + 48, 26, a='end') + T('km 0 · 3.700 m de altura', x - 26, y + 80, 23, FM, TINTA, 'end', halo=PAPEL))
+x, y = m.N('Mina Los Bronces')
+wt = max(ancho('MINA LOS BRONCES', 22, CP, 1), ancho('ANGLO AMERICAN', 44, AN)) + 40; xt = x - 40 - wt
+r.append(punto(x, y + 40, 9, ROJO) + tarjeta(xt, y - 20, wt, 110, TINTA) + T('MINA LOS BRONCES', xt + 20, y + 18, 22, CP, AMA, track=1)
+         + T('ANGLO AMERICAN', xt + 20, y + 68, 44, AN, CARTA) + T('km 0 · 3.700 m de altura', xt + wt, y + 128, 23, FM, TINTA, 'end', halo=PAPEL))
 xn, yn = m.P(*utm.transform(-70.3972, -33.3737)); r.append(punto(xn, yn, 8) + rot('NACE EL MAPOCHO', xn + 18, yn + 44, 23) + T('km 26', xn + 18, yn + 74, 22, FM, TINTA, halo=PAPEL))
 r.append('</g>'); o.append(''.join(r))
-g1, h1 = nota(40, 470, 430, 'RÍO SAN FRANCISCO', f'Le llegaron las descargas de la mina. El manganeso llegó hasta {num(mg["estero_san_francisco"]["max"] / norma)} veces la norma de riego.')
+g1, h1 = nota(40, 470, 430, 'ESTERO SAN FRANCISCO', f'Le llegaron las descargas de la mina de Anglo American. El manganeso llegó hasta {num(mg["estero_san_francisco"]["max"] / norma)} veces la norma de riego.')
 g2, h2 = nota(40, 1010, 560, 'AGUA POTABLE', f'Aguas Andinas frenó {hechos["agua_potable"]["plantas_detenidas"]} de las {hechos["agua_potable"]["plantas_total"]} plantas que toman agua del Mapocho para Lo Barnechea, Vitacura y Las Condes.')
 o.append('<g inkscape:groupmode="layer" inkscape:label="Notas">' + g1 + g2 + '</g>')
 yt = 1300

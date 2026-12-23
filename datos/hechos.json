@@ -22,7 +22,7 @@
  "cronologia": [
   [
    "25 NOV",
-   "Una falla eléctrica para las bombas y la solución ácida con la que se extrae el cobre rebalsa unas tres horas al estero San Francisco."
+   "En la mina Los Bronces, de Anglo American, una falla eléctrica para las bombas hace que la solución ácida con la que se extrae el cobre rebalse unas tres horas al estero San Francisco."
   ],
   [
    "27 NOV",
@@ -66,5 +66,11 @@
  "rio_abajo": {
   "texto": "El gobierno regional de Valparaíso anunció muestras en San Antonio y Santo Domingo, donde el Maipo llega al mar y hay humedales con miles de aves.",
   "fuente": "El Desconcierto, 21 dic. 2026"
+ },
+ "empresa": {
+  "nombre": "Anglo American",
+  "mina": "Los Bronces",
+  "texto": "La mina Los Bronces es operada por la minera Anglo American.",
+  "fuente": "Emol, La Tercera y Reporte Minero, dic. 2026"
  }
 }

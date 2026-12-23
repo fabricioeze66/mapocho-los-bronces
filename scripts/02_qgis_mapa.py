@@ -4,7 +4,7 @@ hasta el mar y renderiza capas transparentes con la misma extensión para el dis
 import os, json
 from qgis.core import (QgsProject, QgsVectorLayer, QgsRasterLayer, QgsFillSymbol, QgsLineSymbol, QgsRendererCategory,
     QgsCategorizedSymbolRenderer, QgsSingleSymbolRenderer, QgsHillshadeRenderer, QgsMapSettings, QgsMapRendererParallelJob,
-    QgsRectangle, QgsCoordinateReferenceSystem, QgsLinePatternFillSymbolLayer, QgsRasterDataProvider)
+    QgsRectangle, QgsCoordinateReferenceSystem, QgsLinePatternFillSymbolLayer)
 from qgis.PyQt.QtCore import QSize
 from qgis.PyQt.QtGui import QColor
 
@@ -13,13 +13,13 @@ D = os.path.join(B, 'datos'); OUT = os.path.join(B, 'capas'); os.makedirs(OUT, e
 CRS = QgsCoordinateReferenceSystem('EPSG:32719')
 capa = lambda f, n: QgsVectorLayer(os.path.join(D, f), n, 'ogr')
 
-relieve = QgsRasterLayer(os.path.join(D, 'relieve_mapa.tif'), 'Relieve')
-prov = relieve.dataProvider()                          # suavizar el modelo antes de sombrear: sin esto salen escalones
-prov.enableProviderResampling(True)
-prov.setZoomedInResamplingMethod(QgsRasterDataProvider.ResamplingMethod.Cubic)
-prov.setZoomedOutResamplingMethod(QgsRasterDataProvider.ResamplingMethod.Cubic)
-hs = QgsHillshadeRenderer(prov, 1, 315, 40); hs.setZFactor(1.5); hs.setMultiDirectional(True)
-relieve.setRenderer(hs); relieve.renderer().setOpacity(0.45)
+def sombreado(archivo, nombre):
+    """Relieve sombreado; el modelo ya viene en la grilla del mapa, así que no hay que remuestrear."""
+    l = QgsRasterLayer(os.path.join(D, archivo), nombre)
+    hs = QgsHillshadeRenderer(l.dataProvider(), 1, 315, 40); hs.setZFactor(1.5); hs.setMultiDirectional(True)
+    l.setRenderer(hs); l.renderer().setOpacity(0.45); return l
+relieve = sombreado('relieve_mapa.tif', 'Relieve (historias)')
+relieve_c = sombreado('relieve_carrusel.tif', 'Relieve (carrusel)')
 
 com = capa('comunas.geojson', 'Comunas')
 base = QgsFillSymbol.createSimple({'color': '0,0,0,0', 'outline_color': '110,104,95,200', 'outline_width': '0.18', 'outline_style': 'dash'})
@@ -51,19 +51,25 @@ mina = capa('mina.geojson', 'Mina Los Bronces')
 mina.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({'color': '20,20,20,235', 'outline_style': 'no'})))
 
 pr = QgsProject(); pr.setCrs(CRS)
-for l in (relieve, mar, pob, com, hum, rios, rec, mina): pr.addMapLayer(l)
+for l in (relieve, relieve_c, mar, pob, com, hum, rios, rec, mina): pr.addMapLayer(l)
 pr.write(os.path.join(B, 'mapocho_los_bronces.qgz'))
 
-EXT = QgsRectangle(251000, 6251556, 401000, 6340444)
-W, H = 3240, 1920
-def render(capas, nombre, fondo=QColor(0, 0, 0, 0)):
-    ms = QgsMapSettings(); ms.setLayers(capas); ms.setDestinationCrs(CRS); ms.setOutputSize(QSize(W, H))
-    ms.setOutputDpi(225); ms.setBackgroundColor(fondo); ms.setExtent(EXT)   # 225 dpi: mismo grosor que las capas de prueba
-    j = QgsMapRendererParallelJob(ms); j.start(); j.waitForFinished(); j.renderedImage().save(os.path.join(OUT, nombre), 'PNG')
-    v = ms.visibleExtent(); return {'xmin': v.xMinimum(), 'ymin': v.yMinimum(), 'xmax': v.xMaximum(), 'ymax': v.yMaximum(), 'w': W, 'h': H}
-info = {'crs': 'EPSG:32719', 'tierra': render([mar], 'tierra.png'), 'relieve': render([relieve], 'relieve.png'), 'ciudad': render([pob], 'ciudad.png'),
-        'comunas': render([com], 'comunas.png'), 'humedales': render([hum], 'humedales.png'), 'rios': render([rios], 'rios.png'),
-        'recorrido': render([rec], 'recorrido.png'), 'mina': render([mina], 'mina.png')}
-render([mina, rec, rios, hum, com, pob, relieve, mar], 'mapa_qgis.png', QColor('#C9C1B0'))
-json.dump(info, open(os.path.join(OUT, 'extension.json'), 'w'), indent=1)
-print('PARALELO SUR #07 · capas listas en', OUT)
+def render(capas, ext, w, h, out, nombre, fondo=QColor(0, 0, 0, 0)):
+    ms = QgsMapSettings(); ms.setLayers(capas); ms.setDestinationCrs(CRS); ms.setOutputSize(QSize(w, h))
+    ms.setOutputDpi(225); ms.setBackgroundColor(fondo); ms.setExtent(ext)   # 225 dpi: mismo grosor de línea en los dos mapas
+    j = QgsMapRendererParallelJob(ms); j.start(); j.waitForFinished(); j.renderedImage().save(os.path.join(out, nombre), 'PNG')
+    v = ms.visibleExtent(); return {'xmin': v.xMinimum(), 'ymin': v.yMinimum(), 'xmax': v.xMaximum(), 'ymax': v.yMaximum(), 'w': w, 'h': h}
+def juego(ext, w, h, out, rel):
+    """Exporta cada capa por separado, con fondo transparente, y el mapa completo para mirarlo."""
+    os.makedirs(out, exist_ok=True)
+    capas = [('tierra', [mar]), ('relieve', [rel]), ('ciudad', [pob]), ('comunas', [com]), ('humedales', [hum]),
+             ('rios', [rios]), ('recorrido', [rec]), ('mina', [mina])]
+    info = {'crs': 'EPSG:32719'}
+    for n, c in capas: info[n] = render(c, ext, w, h, out, n + '.png')
+    render([mina, rec, rios, hum, com, pob, rel, mar], ext, w, h, out, 'mapa_qgis.png', QColor('#C9C1B0'))
+    json.dump(info, open(os.path.join(out, 'extension.json'), 'w'), indent=1)
+# historias: el mapa de 3240 x 1920 partido en tres historias de 1080 x 1920
+juego(QgsRectangle(251000, 6251556, 401000, 6340444), 3240, 1920, OUT, relieve)
+# carrusel: 3240 x 1350, tres placas de 1080 x 1350 que forman un solo mapa al deslizar
+juego(QgsRectangle(401000 - 3240 * 60.92, 6338615 - 1350 * 60.92, 401000, 6338615), 3240, 1350, os.path.join(B, 'capas_carrusel'), relieve_c)
+print('PARALELO SUR #07 · capas listas en', OUT, 'y en capas_carrusel')
