@@ -1,0 +1,19 @@
+¿Hasta dónde llega el agua de una mina?
+
+Desde el 25 de noviembre, la mina Los Bronces, de Anglo American, volcó agua con metales al río San Francisco, en la cordillera de Santiago de Chile. Seguimos ese camino por los ríos: el San Francisco, el Mapocho a través de la ciudad y el Maipo hasta el mar. Son unos 212 km y 3.700 metros de bajada.
+
+Junto a la mina, el manganeso llegó a 825 veces la norma de riego.
+En la toma de agua potable de Aguas Andinas, a 41 veces. Por eso se frenaron 6 de las 8 plantas que abastecen a Lo Barnechea, Vitacura y Las Condes.
+Se cerraron los 19 canales de riego del Mapocho, unas 32.000 hectáreas en Peñaflor, Talagante, El Monte y más.
+Río abajo, Valparaíso anunció muestras en San Antonio y Santo Domingo, donde el Maipo llega al mar.
+
+En la primera placa está el mapa y el perfil de altura; en la segunda, lo que se midió; en la tercera, qué pasó día por día y a quién le llega.
+
+Cómo se hizo: el recorrido sigue los ríos de OpenStreetMap y la altura sale del modelo Copernicus de 30 m. Las mediciones son las publicadas hasta el 23 de diciembre y se tomaron en puntos y días distintos. No hay datos publicados de metales en el Maipo ni en el mar.
+
+Fuentes: SMA, Aguas Andinas, Dra. Elizabeth Lam (CITRAM-UCN), gobierno de Chile, Emol, La Tercera, BioBioChile, El Desconcierto, OpenStreetMap, Copernicus, geoBoundaries y Kontur.
+Mapa en QGIS, diseño en Inkscape. Datos y código en github.com/fabricioeze66/mapocho-los-bronces
+
+¿Conocías este caso? ¿Pasó algo parecido en algún río cerca tuyo? Contanos en los comentarios.
+
+#Chile #Santiago #RíoMapocho #RíoMaipo #LosBronces #Minería #Agua #Geografía #QGIS #Cartografía #ParaleloSur

@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "puntos",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::32719" } },
+"features": [
+{ "type": "Feature", "properties": { "nombre": "Mina Los Bronces", "tipo": "mina", "fuente": "OpenStreetMap (nodo Mina Los Bronces)", "precision": "exacta", "km": 0.0, "altura": 3399.345947265625 }, "geometry": { "type": "Point", "coordinates": [ 379931.234281501499936, 6331756.389552567154169 ] } },
+{ "type": "Feature", "properties": { "nombre": "Nace el Mapocho", "tipo": "rio", "fuente": "calculado sobre OSM", "precision": "exacta", "km": 25.966364785073385, "altura": 1123.40966796875 }, "geometry": { "type": "Point", "coordinates": [ 370022.674621997517534, 6306411.100235717371106 ] } },
+{ "type": "Feature", "properties": { "nombre": "Lo Barnechea", "tipo": "ciudad", "fuente": "OpenStreetMap / Nominatim", "precision": "exacta", "km": 37.845213124086207, "altura": 831.56591796875 }, "geometry": { "type": "Point", "coordinates": [ 359969.741565035074018, 6307613.311930989846587 ] } },
+{ "type": "Feature", "properties": { "nombre": "Santiago centro", "tipo": "ciudad", "fuente": "Plaza de Armas (OpenStreetMap)", "precision": "exacta", "km": 55.685130181843597, "altura": 561.9052734375 }, "geometry": { "type": "Point", "coordinates": [ 346574.734853545902297, 6298958.906287798658013 ] } },
+{ "type": "Feature", "properties": { "nombre": "Peñaflor", "tipo": "ciudad", "fuente": "OpenStreetMap / Nominatim", "precision": "exacta", "km": 103.63754976272327, "altura": 388.08493041992188 }, "geometry": { "type": "Point", "coordinates": [ 325715.192242838384118, 6279969.08592782355845 ] } },
+{ "type": "Feature", "properties": { "nombre": "Talagante", "tipo": "ciudad", "fuente": "OpenStreetMap / Nominatim", "precision": "exacta", "km": 113.27913966402483, "altura": 337.96133422851562 }, "geometry": { "type": "Point", "coordinates": [ 321039.142594691773411, 6273382.298273900523782 ] } },
+{ "type": "Feature", "properties": { "nombre": "El Monte", "tipo": "ciudad", "fuente": "OpenStreetMap / Nominatim", "precision": "exacta", "km": 117.97365313104788, "altura": 299.56790161132812 }, "geometry": { "type": "Point", "coordinates": [ 316617.604361757927109, 6271756.632237542420626 ] } },
+{ "type": "Feature", "properties": { "nombre": "Junta con el Maipo", "tipo": "rio", "fuente": "calculado sobre OSM", "precision": "exacta", "km": 124.21437207811499, "altura": 243.5 }, "geometry": { "type": "Point", "coordinates": [ 312567.382229970069602, 6267718.351417857222259 ] } },
+{ "type": "Feature", "properties": { "nombre": "Santo Domingo", "tipo": "ciudad", "fuente": "OpenStreetMap / Nominatim (Rocas de Santo Domingo)", "precision": "exacta", "km": 209.2214820712326, "altura": 45.402595520019531 }, "geometry": { "type": "Point", "coordinates": [ 256444.595942720217863, 6274610.238831736147404 ] } },
+{ "type": "Feature", "properties": { "nombre": "San Antonio", "tipo": "ciudad", "fuente": "OpenStreetMap / Nominatim", "precision": "exacta", "km": 211.59454061997795, "altura": 10.477792739868164 }, "geometry": { "type": "Point", "coordinates": [ 257464.794711050781189, 6281262.022447368130088 ] } },
+{ "type": "Feature", "properties": { "nombre": "Desembocadura en el mar", "tipo": "rio", "fuente": "calculado sobre OSM", "precision": "exacta", "km": 211.59454061997795, "altura": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 256166.0, 6277094.0 ] } }
+]
+}

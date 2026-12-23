@@ -1,0 +1,9 @@
+nombre,tipo,lat,lon,fuente,precision
+Mina Los Bronces,mina,-33.1463,-70.2874,OpenStreetMap (nodo Mina Los Bronces),exacta
+Lo Barnechea,ciudad,-33.3616,-70.5051,OpenStreetMap / Nominatim,exacta
+Santiago centro,ciudad,-33.4378,-70.6505,Plaza de Armas (OpenStreetMap),exacta
+Peñaflor,ciudad,-33.6058,-70.8785,OpenStreetMap / Nominatim,exacta
+Talagante,ciudad,-33.6644,-70.9302,OpenStreetMap / Nominatim,exacta
+El Monte,ciudad,-33.6783,-70.9782,OpenStreetMap / Nominatim,exacta
+San Antonio,ciudad,-33.5808,-71.6132,OpenStreetMap / Nominatim,exacta
+Santo Domingo,ciudad,-33.6405,-71.6260,OpenStreetMap / Nominatim (Rocas de Santo Domingo),exacta

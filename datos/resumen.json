@@ -1,0 +1,38 @@
+{
+ "km_total": 211.6,
+ "altura_mina": 3693,
+ "altura_mar": 0,
+ "km_hasta_mapocho": 26.0,
+ "km_hasta_santiago": 55.7,
+ "km_hasta_maipo": 124.2,
+ "km_tramo": {
+  "Río San Francisco": 26.0,
+  "Río Mapocho": 98.2,
+  "Río Maipo": 87.4
+ },
+ "comunas_que_cruza": [
+  "Cerro Navia",
+  "El Monte",
+  "Independencia",
+  "Isla de Maipo",
+  "Las Condes",
+  "Lo Barnechea",
+  "Maipú",
+  "Melipilla",
+  "Padre Hurtado",
+  "Peñaflor",
+  "Providencia",
+  "Pudahuel",
+  "Quinta Normal",
+  "Recoleta",
+  "Renca",
+  "San Antonio",
+  "San Pedro",
+  "Santiago",
+  "Santo Domingo",
+  "Talagante",
+  "Vitacura"
+ ],
+ "n_comunas_que_cruza": 21,
+ "poblacion_zona": 8351289
+}

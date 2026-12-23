@@ -1,0 +1,70 @@
+{
+ "manganeso_mg_l": {
+  "norma_riego": {
+   "valor": 0.2,
+   "fuente": "Norma chilena de agua para riego, citada por la Dra. Elizabeth Lam (CITRAM, UCN) en Reporte Minero, dic. 2026"
+  },
+  "estero_san_francisco": {
+   "min": 118,
+   "max": 165,
+   "fuente": "Resolución de la SMA citada por Emol, 9 dic. 2026"
+  },
+  "mapocho_los_almendros": {
+   "valor": 38,
+   "fuente": "Reporte Minero (Dra. Elizabeth Lam, UCN), dic. 2026"
+  },
+  "captacion_aguas_andinas": {
+   "valor": 8.28,
+   "habitual_menos_de": 0.6,
+   "fuente": "Aguas Andinas ante la Comisión de Medio Ambiente del Senado, Emol, 14 dic. 2026"
+  }
+ },
+ "cronologia": [
+  [
+   "25 NOV",
+   "Una falla eléctrica para las bombas y la solución ácida con la que se extrae el cobre rebalsa unas tres horas al estero San Francisco."
+  ],
+  [
+   "27 NOV",
+   "Empieza una descarga de solución neutralizada, unos 150 litros por segundo según la SMA. Sigue hasta el 6 de diciembre."
+  ],
+  [
+   "1 DIC",
+   "Aguas Cordillera, filial de Aguas Andinas, detiene 6 de sus 8 plantas de agua potable."
+  ],
+  [
+   "19 DIC",
+   "Nueva descarga sin neutralizar. Alerta sanitaria, emergencia agrícola en las 52 comunas de la Región Metropolitana y cierre de los 19 canales de riego del Mapocho."
+  ],
+  [
+   "20 DIC",
+   "A las 23:51, según la empresa, la mina corta las descargas. La SMA había pedido al tribunal paralizarla por 30 días."
+  ]
+ ],
+ "agua_potable": {
+  "plantas_detenidas": 6,
+  "plantas_total": 8,
+  "comunas": [
+   "Lo Barnechea",
+   "Vitacura",
+   "Las Condes"
+  ],
+  "pct_santiago_mapocho": 20,
+  "fuente": "Aguas Andinas (1 dic.) y gobernador Claudio Orrego (Emol, 9 dic. 2026)"
+ },
+ "riego": {
+  "canales": 19,
+  "secciones": 5,
+  "hectareas": 32000,
+  "comunas_mas_afectadas": [
+   "El Monte",
+   "Talagante",
+   "Peñaflor"
+  ],
+  "fuente": "Gobierno (La Tercera, 21 dic.), delegado Germán Codina y BioBioChile (21 dic. 2026)"
+ },
+ "rio_abajo": {
+  "texto": "El gobierno regional de Valparaíso anunció muestras en San Antonio y Santo Domingo, donde el Maipo llega al mar y hay humedales con miles de aves.",
+  "fuente": "El Desconcierto, 21 dic. 2026"
+ }
+}
